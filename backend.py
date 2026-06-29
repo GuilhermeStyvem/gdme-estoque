@@ -4,6 +4,10 @@ from pydantic import BaseModel
 from typing import List
 from datetime import datetime
 import pyodbc
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI(title="GDEM Stock API")
 
@@ -24,7 +28,7 @@ def get_conn():
         "SERVER=localhost;"
         "DATABASE=GDME_STOCK;"
         "UID=sa;"
-        "PWD=TSP@130505;"
+        f"PWD={os.getenv('DB_PASSWORD')};"
     )
     return conn
 
